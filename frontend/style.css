@@ -1,0 +1,353 @@
+:root {
+    --bg-dark: #0f0f13;
+    --bg-panel: #1a1a20;
+    --primary: #ff6b9d; /* Anime pink */
+    --primary-glow: rgba(255, 107, 157, 0.4);
+    --accent: #70a1ff;
+    --text-main: #ffffff;
+    --text-muted: #8b8b9e;
+    --glass: rgba(26, 26, 32, 0.8);
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 107, 157, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(112, 161, 255, 0.1) 0%, transparent 20%);
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar — now on the right */
+.sidebarガラス {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border-left: 1px solid var(--border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    order: 3;
+}
+
+.brand h1 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+.accent { color: var(--primary); }
+
+.config-section label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+select, input[type="text"] {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    padding: 0.8rem;
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+select:focus, input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: auto;
+    transition: 0.2s;
+}
+.secondary-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Status Panel */
+.status-panel {
+    background: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 12px;
+}
+.status-item {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #444;
+}
+.indicator.active {
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+}
+.indicator.inactive {
+    background: #ff4444;
+    box-shadow: 0 0 8px rgba(255, 68, 68, 0.6);
+}
+
+.emotion-tag {
+    background: var(--primary);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* Chat Area */
+.chat-interface {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    order: 2;
+}
+
+.chat-history {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.message {
+    display: flex;
+    gap: 1rem;
+    max-width: 70%;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.message.user {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #a29bfe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.message.user .avatar {
+    background: #444;
+}
+
+.bubble {
+    background: var(--bg-panel);
+    padding: 1rem 1.2rem;
+    border-radius: 18px;
+    border-top-left-radius: 2px;
+    line-height: 1.5;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.message.user .bubble {
+    background: var(--primary);
+    color: white;
+    border-radius: 18px;
+    border-top-right-radius: 2px;
+}
+
+/* Input Area */
+.input-area {
+    padding: 1.5rem 2rem;
+    display: flex;
+    gap: 1rem;
+    background: linear-gradient(to top, var(--bg-dark) 80%, transparent);
+}
+
+.send-btn {
+    background: var(--primary);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+.send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+/* ── Avatar Panel ─────────────────────────────────────── */
+
+.avatar-panel {
+    width: 380px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #0a0a0f 0%, #0f0f16 100%);
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    order: 1;
+}
+
+.avatar-stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+/* Live2D canvas fills the stage */
+#avatarCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Portrait canvas — drawn image + A2F overlays */
+#portraitCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Fallback portrait when no .model3.json is present */
+.avatar-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.fallback-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%,
+        rgba(255, 107, 157, 0.18) 0%,
+        rgba(112, 161, 255, 0.10) 50%,
+        transparent 75%);
+    animation: fallbackPulse 4s ease-in-out infinite;
+}
+
+@keyframes fallbackPulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1.0; }
+}
+
+#avatarInitial {
+    position: relative;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 8rem;
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(135deg, var(--primary) 0%, #a29bfe 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(255, 107, 157, 0.5));
+    user-select: none;
+}
+
+/* Subtle vignette at the bottom of the avatar stage */
+.avatar-stage::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to top, #12121a, transparent);
+    pointer-events: none;
+}
+
+/* Name plate */
+.avatar-nameplate {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid var(--border);
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+}
+
+/* Speaking dot — pulses pink when the character is talking */
+.speaking-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #444;
+    transition: background 0.2s;
+}
+
+.speaking-dot.speaking {
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary-glow);
+    animation: speakPulse 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes speakPulse {
+    from { transform: scale(1);    opacity: 0.8; }
+    to   { transform: scale(1.35); opacity: 1.0; }
+}

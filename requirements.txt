@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+openai
+python-dotenv
+requests
+edge-tts
+aiofiles
+resampy
+soundfile
+grpcio
+grpcio-tools
+numpy

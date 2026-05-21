@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package nvidia.audio2face;
+
+// Audio2Face Streaming gRPC Service
+// Runs on localhost:50051 when Audio2Face is open in NVIDIA Omniverse
+service Audio2FaceService {
+    rpc PushAudioStream(stream PushAudioStreamRequest) returns (PushAudioStreamResponse);
+}
+
+// Send this as the FIRST message before sending audio chunks
+message PushAudioRequestHeader {
+    float  samplerate      = 1;   // must be 22050
+    bool   prevent_neutral = 2;   // if true, never returns to neutral expression
+}
+
+// Stream: one header → many audio_data chunks
+message PushAudioStreamRequest {
+    oneof stream_payload {
+        PushAudioRequestHeader header     = 1;
+        bytes                  audio_data = 2;   // raw float32 PCM bytes
+    }
+}
+
+// One entry per animation frame (60 fps by default)
+message BlendShapeEntry {
+    float           time   = 1;   // seconds from start
+    repeated float  values = 2;   // parallel to bs_names in the response
+}
+
+// Returned after all audio is pushed — contains the full animation
+message PushAudioStreamResponse {
+    bool                    success    = 1;
+    string                  error_msg  = 2;
+    repeated string         bs_names   = 3;   // blendshape names (ARKit 52)
+    repeated BlendShapeEntry entries   = 4;   // one per frame
+}

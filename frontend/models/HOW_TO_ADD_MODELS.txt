@@ -1,0 +1,42 @@
+HOW TO ADD LIVE2D MODELS
+========================
+
+Each character needs a folder here named after them (lowercase).
+
+  models/
+    yuna/
+      yuna.model3.json    ← main manifest (points to moc3, textures, motions)
+      yuna.moc3
+      textures/
+        texture_00.png
+      motions/
+        idle.motion3.json
+        flustered.motion3.json
+        angry.motion3.json
+        soft.motion3.json
+      expressions/
+        neutral.exp3.json
+        flustered.exp3.json
+        angry.exp3.json
+        soft.exp3.json
+
+WHERE TO GET FREE MODELS
+------------------------
+- https://booth.pm  (search "live2d model free")
+- https://nizima.com  (official Live2D marketplace, some free)
+- https://github.com/guansss/pixi-live2d-display/tree/master/test/assets  (test models)
+
+The model filenames don't have to match exactly — the file that matters is
+the .model3.json (or .model.json for Cubism 2 models). Just name the folder
+after the character and the .model3.json to match.
+
+ALSO NEEDED: Cubism Core
+------------------------
+Download live2dcubismcore.min.js from:
+  https://www.live2d.com/en/download/cubism-sdk/
+  (download "Cubism SDK for Web", extract, copy CubismSdkForWeb-x-x/Core/live2dcubismcore.min.js)
+
+Place it at:
+  frontend/libs/live2dcubismcore.min.js
+
+WITHOUT IT the app still works — it just uses the fallback letter portrait.

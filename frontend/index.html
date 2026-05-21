@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Chatroom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="./libs/live2dcubismcore.min.js" onerror="console.warn('[Avatar] Cubism Core not found')"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@7/dist/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display/dist/cubism4.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ① Avatar Panel (left) -->
+        <div class="avatar-panel">
+            <div id="avatarStage" class="avatar-stage">
+                <canvas id="avatarCanvas" style="display:none;"></canvas>
+                <canvas id="portraitCanvas" style="display:none;"></canvas>
+                <div id="avatarFallback" class="avatar-fallback">
+                    <div class="fallback-glow"></div>
+                    <span id="avatarInitial">Y</span>
+                </div>
+            </div>
+            <div class="avatar-nameplate">
+                <span id="avatarName">Yuna</span>
+                <span id="speakingDot" class="speaking-dot"></span>
+            </div>
+        </div>
+
+        <!-- ② Chat Area (centre) -->
+        <main class="chat-interface">
+            <div id="chatHistory" class="chat-history">
+                <div class="message assistant">
+                    <div class="avatar">Y</div>
+                    <div class="bubble">
+                        H-hmph. I suppose I can make time for you. Don't get the wrong idea!
+                    </div>
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Type a message..." autocomplete="off">
+                <button id="sendBtn" class="send-btn">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </main>
+
+        <!-- ③ Sidebar (right) -->
+        <aside class="sidebarガラス">
+            <div class="brand">
+                <h1>Anime<span class="accent">Chat</span></h1>
+            </div>
+
+            <div class="config-section">
+                <label>Character</label>
+                <select id="charSelect">
+                    <option value="Yuna">Yuna (Tsundere)</option>
+                    <option value="Sora">Sora (Chill)</option>
+                    <option value="Mika">Mika (Genki)</option>
+                </select>
+            </div>
+
+            <div class="config-section">
+                <label>Session ID</label>
+                <input type="text" id="sessionId" value="demo-1">
+            </div>
+
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="indicator" id="ttsStatus"></span> TTS
+                </div>
+                <div class="status-item">
+                    <span class="indicator" id="backendStatus"></span> Backend
+                </div>
+                <div class="status-item">
+                    <span class="indicator" id="a2fStatus"></span> Audio2Face
+                </div>
+                <div class="emotion-display">
+                    <h3>Current Mood</h3>
+                    <div id="currentEmotion" class="emotion-tag">Neutral</div>
+                </div>
+            </div>
+
+            <button id="resetBtn" class="secondary-btn">Reset Memory</button>
+        </aside>
+
+    </div>
+
+    <script src="avatar.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

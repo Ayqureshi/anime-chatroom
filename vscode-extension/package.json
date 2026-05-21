@@ -1,0 +1,44 @@
+{
+  "name": "anime-code-assistant",
+  "displayName": "Anime Code Assistant",
+  "description": "Yuna explains your code through voice",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "animeAssistant.view",
+          "name": "Yuna",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "animeAssistant.explain",
+        "title": "Anime: Explain this line"
+      },
+      {
+        "command": "animeAssistant.explainRepo",
+        "title": "Anime: Explain in repo context"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "animeAssistant.explain",
+        "key": "alt+y",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "animeAssistant.explainRepo",
+        "key": "alt+shift+y",
+        "when": "editorTextFocus"
+      }
+    ]
+  }
+}

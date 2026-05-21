@@ -1,0 +1,82 @@
+{
+  "name": "ml-code-explainer",
+  "displayName": "ML Code Explainer",
+  "description": "Explains Python and ML code with Yuna — local Ollama first, cloud fallback second",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Machine Learning", "Other"],
+  "activationEvents": ["onLanguage:python"],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile"           : "tsc -p ./",
+    "watch"             : "tsc -watch -p ./",
+    "vscode:prepublish" : "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode" : "^1.80.0",
+    "@types/node"   : "^20.0.0",
+    "typescript"    : "^5.0.0"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type"      : "webview",
+          "id"        : "mlExplainer.view",
+          "name"      : "Yuna",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mlExplainer.explainSelection",
+        "title"  : "ML Code Explainer: Explain Selection"
+      },
+      {
+        "command": "mlExplainer.checkLocalStatus",
+        "title"  : "ML Code Explainer: Check Local Model Status"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "mlExplainer.explainSelection",
+        "key"    : "alt+e",
+        "when"   : "editorTextFocus && editorLangId == python"
+      }
+    ],
+    "configuration": {
+      "title": "ML Code Explainer",
+      "properties": {
+        "mlCodeExplainer.mode": {
+          "type"       : "string",
+          "enum"       : ["local", "cloud", "auto"],
+          "enumDescriptions": [
+            "Always use local Ollama — never sends code to cloud",
+            "Always use cloud endpoint — requires cloudEndpoint to be set",
+            "Try Ollama first; ask before falling back to cloud"
+          ],
+          "default"    : "auto",
+          "description": "LLM mode: 'local', 'cloud', or 'auto'."
+        },
+        "mlCodeExplainer.ollamaModel": {
+          "type"       : "string",
+          "default"    : "qwen2.5-coder",
+          "description": "Ollama model name. Run 'ollama pull qwen2.5-coder' to download it."
+        },
+        "mlCodeExplainer.cloudEndpoint": {
+          "type"       : "string",
+          "default"    : "",
+          "description": "Cloudflare Worker URL for cloud fallback. Leave empty to disable cloud."
+        },
+        "mlCodeExplainer.maxContextLines": {
+          "type"       : "number",
+          "default"    : 20,
+          "minimum"    : 5,
+          "maximum"    : 60,
+          "description": "Lines of surrounding code to include as context."
+        }
+      }
+    }
+  }
+}
